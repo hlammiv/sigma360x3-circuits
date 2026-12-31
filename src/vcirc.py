@@ -22,11 +22,11 @@ def srun(ops,I,A):
 h=lambda s:2*asin(s)
 be,ep,de,t60,t1,t26=h(sqrt(.4)),h(.25),h(sqrt(.625)),h(sqrt(.75)),h(sqrt(.1)),2*(np.pi-asin(sqrt(.8)))
 # A: rows over (m,u,zero) with u=-p' ; choose which irrep sits at K=0 -> angles za,y,zb
-MA=np.array([[-.838525492,-.375,.395284708],[.125,-.838525492,-.530330086],[.530330086,-.395284708,.75]])
+MA=np.array([[-3*sqrt(5),-3,sqrt(10)],[1,-3*sqrt(5),-3*sqrt(2)],[3*sqrt(2),-sqrt(10),6]])/8   # exact form from Bin Xu
 def euler(r0):
     row=MA[r0]*(1 if MA[r0][0]>0 else -1);y=acos(row[0]);za=np.arctan2(row[2]/np.sin(y),-row[1]/np.sin(y))   # K0 row = cy m - sy(cos za u - sin za 0)
     Rz=lambda a:np.array([[1,0,0],[0,np.cos(a),-np.sin(a)],[0,np.sin(a),np.cos(a)]]);Ry=lambda a:np.array([[np.cos(a),-np.sin(a),0],[np.sin(a),np.cos(a),0],[0,0,1]])
-    X=Ry(y)@Rz(za);o=[i for i in range(3) if i!=r0];v=MA[o[0]]@X.T;zb=np.arctan2(-v[2],v[1]);Y=Rz(zb)@X;assert np.allclose(np.abs(Y@MA.T).max(1),1,atol=1e-6)
+    X=Ry(y)@Rz(za);o=[i for i in range(3) if i!=r0];v=MA[o[0]]@X.T;zb=np.arctan2(-v[2],v[1]);Y=Rz(zb)@X;assert np.allclose(np.abs(Y@MA.T).max(1),1,atol=1e-12)
     return 2*za,2*y,2*zb
 zA,yA,zB=euler(1);zA,zB=-zA,-zB
 class V:
